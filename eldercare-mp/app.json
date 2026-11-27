@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/policy/list",
+    "pages/mine/mine",
+    "pages/register/register",
+    "pages/register/health/health",
+    "pages/chat/chat",
+    "pages/sessions/sessions",
+    "pages/policy/detail",
+    "pages/health/health",
+    "pages/diet/diet",
+    "pages/notice/notice",
+    "pages/favorites/favorites"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2f6b4f",
+    "navigationBarTitleText": "养老小助手",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f7f5"
+  },
+  "tabBar": {
+    "color": "#8c9a92",
+    "selectedColor": "#2f6b4f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/policy/list",
+        "text": "政策",
+        "iconPath": "images/tab/policy.png",
+        "selectedIconPath": "images/tab/policy-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/mine.png",
+        "selectedIconPath": "images/tab/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

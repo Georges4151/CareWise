@@ -1,0 +1,127 @@
+<view class="chat-page">
+  <view class="chat-top">
+    <view class="status-pill status-{{status}}">{{statusText}}</view>
+    <view class="grow"></view>
+    <text class="top-link" wx:if="{{status === 1}}" bindtap="openTransfer">转人工</text>
+    <text class="top-link" bindtap="goSessions">咨询记录</text>
+  </view>
+
+  <scroll-view class="chat-body" scroll-y scroll-into-view="{{scrollInto}}" scroll-with-animation>
+    <view class="msg" wx:for="{{messages}}" wx:key="key">
+      <view class="msg-row {{item.senderType === 1 ? 'row-right' : 'row-left'}}">
+        <view class="avatar bubble-avatar" wx:if="{{item.senderType !== 1}}">{{item.senderType === 2 ? 'AI' : (item.senderType === 3 ? '客' : '系')}}</view>
+        <view class="bubble-wrap">
+          <view class="bubble bubble-{{item.senderType}} {{item.error ? 'bubble-error' : ''}}">
+            <view class="typing" wx:if="{{item.streaming && !item.content}}">正在思考…</view>
+            <text class="msg-content" wx:else>{{item.content}}</text>
+            <view class="typing-dot" wx:if="{{item.streaming && item.content}}">▍</view>
+          </view>
+          <view class="refs" wx:if="{{item.refs.length}}">
+            <text
+              class="ref-chip"
+              wx:for="{{item.refs}}"
+              wx:for-item="ref"
+              wx:key="label"
+              data-type="{{ref.type}}"
+              data-id="{{ref.id}}"
+              bindtap="openRef"
+            >{{ref.label}}</text>
+          </view>
+          <view class="feedback" wx:if="{{item.senderType === 2 && item.id && !item.streaming}}">
+            <text class="feedback-done" wx:if="{{item.feedback}}">已反馈</text>
+            <block wx:else>
+              <text class="feedback-btn" data-index="{{index}}" bindtap="onFeedbackUseful">有用</text>
+              <text class="feedback-btn" data-index="{{index}}" bindtap="onFeedbackUseless">没用</text>
+            </block>
+          </view>
+          <view class="msg-time">{{item.time}}</view>
+        </view>
+        <view class="avatar bubble-avatar avatar-me" wx:if="{{item.senderType === 1}}">我</view>
+      </view>
+    </view>
+    <view id="bot-a" class="anchor"></view>
+    <view id="bot-b" class="anchor"></view>
+  </scroll-view>
+
+  <view class="chat-bottom">
+    <view class="similar" wx:if="{{similar.length && status === 1 && !streaming}}">
+      <text class="similar-label">换个问法：</text>
+      <view class="tag-row">
+        <text
+          class="tag"
+          wx:for="{{similar}}"
+          wx:key="question"
+          data-question="{{item.question}}"
+          bindtap="useSimilar"
+        >{{item.question}}</text>
+      </view>
+    </view>
+
+    <view class="quick-actions">
+      <text class="action" wx:if="{{canFavorite && !streaming}}" bindtap="favorite">收藏这个问题</text>
+      <text class="action" wx:if="{{status === 2 || status === 3 || status === 4}}" bindtap="openEval">评价服务</text>
+    </view>
+
+    <view class="composer" wx:if="{{status !== 3 && status !== 4}}">
+      <input
+        class="composer-input"
+        value="{{inputText}}"
+        placeholder="{{inputHint}}"
+        placeholder-class="input-placeholder"
+        confirm-type="send"
+        bindinput="onInput"
+        bindconfirm="send"
+      />
+      <button class="btn send-btn" bindtap="send" disabled="{{sending}}">发送</button>
+    </view>
+    <view class="ended" wx:else>本次咨询已结束，可在咨询记录里查看历史消息</view>
+  </view>
+
+  <view class="mask" wx:if="{{showTransfer}}" bindtap="closeTransfer">
+    <view class="modal" catchtap="noop">
+      <view class="modal-title">转人工客服</view>
+      <view class="muted modal-tip">客服接入后会尽快回复，您可以先简单说明问题。</view>
+      <textarea
+        class="textarea"
+        value="{{transferReason}}"
+        placeholder="想咨询的问题（可不填）"
+        placeholder-class="input-placeholder"
+        maxlength="200"
+        bindinput="onTransferReason"
+      />
+      <view class="modal-btns">
+        <button class="btn btn-plain" bindtap="closeTransfer">取消</button>
+        <button class="btn" bindtap="confirmTransfer">确认转人工</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="mask" wx:if="{{showEval}}" bindtap="closeEval">
+    <view class="modal" catchtap="noop">
+      <view class="modal-title">评价本次服务</view>
+      <view class="stars">
+        <text
+          class="star {{evalRating >= 1 ? 'star-on' : ''}}"
+          data-value="1"
+          bindtap="setRating"
+        >★</text>
+        <text class="star {{evalRating >= 2 ? 'star-on' : ''}}" data-value="2" bindtap="setRating">★</text>
+        <text class="star {{evalRating >= 3 ? 'star-on' : ''}}" data-value="3" bindtap="setRating">★</text>
+        <text class="star {{evalRating >= 4 ? 'star-on' : ''}}" data-value="4" bindtap="setRating">★</text>
+        <text class="star {{evalRating >= 5 ? 'star-on' : ''}}" data-value="5" bindtap="setRating">★</text>
+      </view>
+      <textarea
+        class="textarea"
+        value="{{evalContent}}"
+        placeholder="说说您的感受（可不填）"
+        placeholder-class="input-placeholder"
+        maxlength="300"
+        bindinput="onEvalContent"
+      />
+      <view class="modal-btns">
+        <button class="btn btn-plain" bindtap="closeEval">取消</button>
+        <button class="btn" bindtap="submitEval" disabled="{{evaluating}}">提交评价</button>
+      </view>
+    </view>
+  </view>
+</view>

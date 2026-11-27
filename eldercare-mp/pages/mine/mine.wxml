@@ -1,0 +1,172 @@
+<view class="page">
+  <view class="card user-card">
+    <view class="row">
+      <view class="avatar">{{avatarText}}</view>
+      <view class="grow user-info">
+        <view class="user-name">{{user.realName || user.username || '老人家'}}</view>
+        <view class="muted">{{phoneText || user.username || ''}}</view>
+      </view>
+      <text class="edit" bindtap="openProfile">编辑资料</text>
+    </view>
+    <view class="user-meta">
+      <text class="meta-chip">{{genderText}}</text>
+      <text class="meta-chip">{{profile.age ? profile.age + ' 岁' : '年龄未填'}}</text>
+      <text class="meta-chip">{{careTypeText}}</text>
+      <text class="meta-chip" wx:if="{{profile.province}}">{{profile.province}}{{profile.city || ''}}</text>
+    </view>
+  </view>
+
+  <view class="card menu">
+    <view class="menu-item" bindtap="openProfile">
+      <text class="menu-icon">人</text>
+      <text class="grow">个人信息</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/favorites/favorites" bindtap="go">
+      <text class="menu-icon">题</text>
+      <text class="grow">收藏的问题</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/policy/list" data-tab="1" data-mode="favorites" bindtap="go">
+      <text class="menu-icon">策</text>
+      <text class="grow">收藏的政策</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/sessions/sessions" bindtap="go">
+      <text class="menu-icon">聊</text>
+      <text class="grow">咨询记录</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/notice/notice" bindtap="go">
+      <text class="menu-icon">信</text>
+      <text class="grow">消息通知</text>
+      <text class="badge" wx:if="{{unread > 0}}">{{unread > 99 ? '99+' : unread}}</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/health/health" bindtap="go">
+      <text class="menu-icon">健</text>
+      <text class="grow">健康档案</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/diet/diet" bindtap="go">
+      <text class="menu-icon">食</text>
+      <text class="grow">饮食偏好</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card menu">
+    <view class="menu-item" bindtap="openPwd">
+      <text class="menu-icon">密</text>
+      <text class="grow">修改密码</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="openBase">
+      <text class="menu-icon">设</text>
+      <text class="grow">服务器地址</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <button class="btn logout" bindtap="logout">退出登录</button>
+
+  <view class="mask" wx:if="{{showProfile}}" bindtap="closeProfile">
+    <view class="modal" catchtap="noop">
+      <view class="modal-title">个人信息</view>
+      <view class="field">
+        <text class="field-label">姓名</text>
+        <input class="input" value="{{form.realName}}" data-field="realName" bindinput="onFormField" placeholder="请输入姓名" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">手机号</text>
+        <input class="input" type="number" value="{{form.phone}}" data-field="phone" bindinput="onFormField" placeholder="请输入手机号" placeholder-class="input-placeholder" />
+      </view>
+      <view class="row form-row">
+        <view class="field half">
+          <text class="field-label">年龄</text>
+          <input class="input" type="number" value="{{form.age}}" data-field="age" bindinput="onFormField" placeholder="年龄" placeholder-class="input-placeholder" />
+        </view>
+        <view class="field half">
+          <text class="field-label">性别</text>
+          <picker mode="selector" range="{{genders}}" value="{{genderIndex}}" bindchange="onGender">
+            <view class="picker">{{genders[genderIndex]}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">居住情况</text>
+        <picker mode="selector" range="{{careTypes}}" value="{{careIndex}}" bindchange="onCareType">
+          <view class="picker">{{careTypes[careIndex]}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">所在省份</text>
+        <picker mode="selector" range="{{provinceList}}" value="{{provinceIndex < 0 ? 0 : provinceIndex}}" bindchange="onProvince">
+          <view class="picker {{form.province ? '' : 'picker-placeholder'}}">{{form.province || '请选择省份'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">所在城市</text>
+        <picker mode="selector" range="{{cityList}}" value="{{cityIndex < 0 ? 0 : cityIndex}}" disabled="{{cityList.length === 0}}" bindchange="onCity">
+          <view class="picker {{form.city ? '' : 'picker-placeholder'}}">{{form.city || (provinceIndex > -1 ? '请选择城市' : '请先选择省份')}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">所在区县</text>
+        <picker mode="selector" range="{{districtList}}" value="{{districtIndex < 0 ? 0 : districtIndex}}" disabled="{{districtList.length === 0}}" bindchange="onDistrict">
+          <view class="picker {{form.district ? '' : 'picker-placeholder'}}">{{form.district || (cityIndex > -1 ? '请选择区县' : '请先选择城市')}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">详细地址</text>
+        <input class="input" value="{{form.address}}" data-field="address" bindinput="onFormField" placeholder="街道、小区、门牌号" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">紧急联系人</text>
+        <input class="input" value="{{form.emergencyContact}}" data-field="emergencyContact" bindinput="onFormField" placeholder="姓名" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">紧急联系电话</text>
+        <input class="input" type="number" value="{{form.emergencyPhone}}" data-field="emergencyPhone" bindinput="onFormField" placeholder="手机号" placeholder-class="input-placeholder" />
+      </view>
+      <view class="modal-btns">
+        <button class="btn btn-plain" bindtap="closeProfile">取消</button>
+        <button class="btn" bindtap="saveProfile" disabled="{{saving}}">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="mask" wx:if="{{showPwd}}" bindtap="closePwd">
+    <view class="modal" catchtap="noop">
+      <view class="modal-title">修改密码</view>
+      <view class="field">
+        <text class="field-label">原密码</text>
+        <input class="input" password value="{{pwd.oldPassword}}" data-field="oldPassword" bindinput="onPwdField" placeholder="请输入原密码" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">新密码</text>
+        <input class="input" password value="{{pwd.newPassword}}" data-field="newPassword" bindinput="onPwdField" placeholder="至少 6 位" placeholder-class="input-placeholder" />
+      </view>
+      <view class="modal-btns">
+        <button class="btn btn-plain" bindtap="closePwd">取消</button>
+        <button class="btn" bindtap="savePwd">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="mask" wx:if="{{showBase}}" bindtap="closeBase">
+    <view class="modal" catchtap="noop">
+      <view class="modal-title">服务器地址</view>
+      <view class="muted base-tip">用于连接后端服务，真机调试时请改成电脑的局域网地址。</view>
+      <input class="input" value="{{baseInput}}" bindinput="onBaseInput" placeholder="http://192.168.1.10:8080" placeholder-class="input-placeholder" />
+      <view class="row-between reset-row" bindtap="resetBase">
+        <text class="muted">恢复默认地址</text>
+        <text class="primary">{{baseInput}}</text>
+      </view>
+      <view class="modal-btns">
+        <button class="btn btn-plain" bindtap="closeBase">取消</button>
+        <button class="btn" bindtap="saveBase">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

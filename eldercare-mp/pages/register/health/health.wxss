@@ -1,0 +1,76 @@
+/* 老年人友好的大字号表单样式 */
+.card-title {
+  font-size: 36rpx;
+}
+
+.field-label {
+  font-size: 32rpx;
+}
+
+.input,
+.picker {
+  height: 104rpx;
+  line-height: 100rpx;
+  font-size: 38rpx;
+  padding: 0 28rpx;
+  border-radius: 16rpx;
+}
+
+.picker-placeholder {
+  color: #a8b5ad;
+}
+
+.chip-row {
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  min-height: 80rpx;
+  padding: 14rpx 30rpx;
+  border-radius: 999rpx;
+  background: #eef4f0;
+  color: #3f5a4c;
+  font-size: 32rpx;
+}
+
+.chip-active {
+  background: #2f6b4f;
+  color: #ffffff;
+}
+
+.custom-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.custom-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-btn {
+  flex: none;
+  width: auto;
+  height: 104rpx;
+  padding: 0 36rpx;
+  font-size: 34rpx;
+}
+
+.footer {
+  padding: 8rpx 0 24rpx;
+}
+
+.footer .btn {
+  height: 104rpx;
+  font-size: 36rpx;
+  margin-top: 20rpx;
+}
+
+.skip-btn {
+  font-weight: 500;
+}

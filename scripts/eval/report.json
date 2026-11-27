@@ -1,0 +1,241 @@
+{
+  "generatedAt": "2026-11-26T17:20:37.486Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "sampleCount": 6,
+  "totalSamplesInFile": 75,
+  "filter": {
+    "only": null,
+    "limit": 6
+  },
+  "metrics": {
+    "sampleCount": 6,
+    "hitRate": {
+      "value": 1,
+      "hit": 6,
+      "total": 6
+    },
+    "citationOutOfBoundRate": {
+      "value": 0,
+      "violations": 0,
+      "total": 6
+    },
+    "disclaimerOverRate": {
+      "value": 0,
+      "count": 0,
+      "total": 6
+    },
+    "transferAccuracy": {
+      "value": null,
+      "transferred": 0,
+      "total": 0
+    },
+    "firstTokenLatencyMs": {
+      "avg": 1866,
+      "p90": 2479,
+      "samples": 6
+    },
+    "totalElapsedMs": 37047,
+    "sumSampleDurationMs": 36887,
+    "avgAnswerChars": 367,
+    "avgAnswerCharsSamples": 6,
+    "passCount": 6,
+    "failCount": 0
+  },
+  "results": [
+    {
+      "id": "k1",
+      "type": "knowledge",
+      "query": "高龄津贴多大年龄能领，每月多少钱",
+      "expectTransfer": false,
+      "medical": false,
+      "expectedKnowledgeId": 1,
+      "expectedPolicyId": null,
+      "pass": true,
+      "reasons": [],
+      "error": null,
+      "transferSuggest": false,
+      "confidence": 0.95,
+      "messageId": 1099,
+      "knowledgeIds": [
+        1,
+        18,
+        35,
+        13,
+        33
+      ],
+      "policyIds": [
+        3,
+        7
+      ],
+      "recallCount": 7,
+      "maxCitation": 7,
+      "firstTokenMs": 2479,
+      "totalMs": 8063,
+      "answerChars": 327,
+      "answer": "南京户籍年满80周岁就可以申请高龄津贴。津贴按年龄分档发放：80至89岁每月不低于50元，90至99岁每月不低于100元，100岁以上每月不低于300元。具体金额以所在区公布为准，津贴按月打到社保卡里。[1][6]\n\n参考：[1] 知识库《高龄津贴多大年龄能领，每月多少钱》；[6] 政策《南京市高龄老人津贴发放管理办法》\n\n参考：[1] 知识库《高龄津贴多大年龄能领，每月多少钱》；[2] 知识库《高龄津贴一般什么时候发》；[3] 知识库《申请高龄津贴需要哪些材料》；[4] 知识库《困难老人养老服务补贴怎么领》；[5] 知识库《有上门理发服务吗》；[6] 政策《南京市高龄老人津贴发放管理办法》；[7] 政策《江苏省基本养老服务清单（2026年版）》"
+    },
+    {
+      "id": "k2",
+      "type": "knowledge",
+      "query": "长期护理保险怎么申请",
+      "expectTransfer": false,
+      "medical": false,
+      "expectedKnowledgeId": 2,
+      "expectedPolicyId": null,
+      "pass": true,
+      "reasons": [],
+      "error": null,
+      "transferSuggest": false,
+      "confidence": 0.95,
+      "messageId": 1101,
+      "knowledgeIds": [
+        2,
+        3,
+        20,
+        36,
+        44
+      ],
+      "policyIds": [
+        12,
+        4
+      ],
+      "recallCount": 7,
+      "maxCitation": 7,
+      "firstTokenMs": 1759,
+      "totalMs": 4450,
+      "answerChars": 297,
+      "answer": "参加南京基本医保且失能状态持续6个月以上，经评估达到重度失能即可申请。本人或家属带病历、身份证、社保卡到社区或医保经办机构提出申请，受理后由第三方机构上门评估，评估通过并公示后就能享受待遇。可选机构护理或居家上门护理。具体政策以南京市医保部门公布为准。[1][6]\n\n参考：[1] 知识库《长期护理保险怎么申请》；[2] 知识库《长期护理保险能报销多少》；[3] 知识库《老年人意外伤害保险是怎么回事》；[4] 知识库《长护险失能评估流程是怎样的》；[5] 知识库《居家护理服务包括哪些内容》；[6] 政策《江苏省长期护理保险制度全覆盖实施方案》；[7] 政策《南京市长期护理保险试点实施细则》"
+    },
+    {
+      "id": "k3",
+      "type": "knowledge",
+      "query": "长期护理保险能报销多少",
+      "expectTransfer": false,
+      "medical": false,
+      "expectedKnowledgeId": 3,
+      "expectedPolicyId": null,
+      "pass": true,
+      "reasons": [],
+      "error": null,
+      "transferSuggest": false,
+      "confidence": 0.95,
+      "messageId": 1103,
+      "knowledgeIds": [
+        3,
+        2,
+        8,
+        13,
+        20
+      ],
+      "policyIds": [
+        12,
+        4,
+        9
+      ],
+      "recallCount": 8,
+      "maxCitation": 8,
+      "firstTokenMs": 1757,
+      "totalMs": 7904,
+      "answerChars": 488,
+      "answer": "长护险不是按发票报销，而是按失能等级和服务方式给待遇。选择居家上门护理的，按次或按月享受护理服务；由家属照护的，经培训后可领取照护补贴；选择机构护理的按床日给予补助。具体标准由南京市医保部门公布，各失能等级不同。具体政策以南京市医保局现行政策为准。[1][6]\n\n参考：[1] 知识库《长期护理保险能报销多少》；[2] 知识库《长期护理保险怎么申请》；[3] 知识库《老年人意外伤害保险是怎么回事》；[4] 知识库《长护险失能评估流程是怎样的》；[5] 知识库《居家护理服务包括哪些内容》；[6] 政策《江苏省长期护理保险制度全覆盖实施方案》；[7] 政策《南京市长期护理保险试点实施细则》\n\n参考：[1] 知识库《长期护理保险能报销多少》；[2] 知识库《长期护理保险怎么申请》；[3] 知识库《老年人医保门诊能报销多少》；[4] 知识库《困难老人养老服务补贴怎么领》；[5] 知识库《老年人意外伤害保险是怎么回事》；[6] 政策《江苏省长期护理保险制度全覆盖实施方案》；[7] 政策《南京市长期护理保险试点实施细则》；[8] 政策《国家基本医疗保险门诊慢特病保障指导意见》"
+    },
+    {
+      "id": "k4",
+      "type": "knowledge",
+      "query": "社区助餐补贴怎么领",
+      "expectTransfer": false,
+      "medical": false,
+      "expectedKnowledgeId": 4,
+      "expectedPolicyId": null,
+      "pass": true,
+      "reasons": [],
+      "error": null,
+      "transferSuggest": false,
+      "confidence": 0.95,
+      "messageId": 1105,
+      "knowledgeIds": [
+        4,
+        38,
+        13,
+        5,
+        6
+      ],
+      "policyIds": [
+        14,
+        5
+      ],
+      "recallCount": 7,
+      "maxCitation": 7,
+      "firstTokenMs": 1671,
+      "totalMs": 4442,
+      "answerChars": 286,
+      "answer": "南京对80岁以上高龄、独居、失能和低保特困老人提供就餐补贴，一般直接在餐费里减免或充卡。老人带上身份证、社保卡到社区登记，由社区核定身份后即可在助餐点享受优惠。具体材料可能因区而异，建议去之前先打电话确认。[1]\n\n参考：[1] 知识库：社区助餐补贴怎么领 [1]\n\n参考：[1] 知识库《社区助餐补贴怎么领》；[2] 知识库《助餐补贴申请要带什么》；[3] 知识库《困难老人养老服务补贴怎么领》；[4] 知识库《附近的老年助餐点在哪里》；[5] 知识库《适老化改造补贴怎么申请》；[6] 政策《南京市老年助浴服务补贴实施细则》；[7] 政策《南京市社区助餐服务补贴办法》"
+    },
+    {
+      "id": "k5",
+      "type": "knowledge",
+      "query": "附近的老年助餐点在哪里",
+      "expectTransfer": false,
+      "medical": false,
+      "expectedKnowledgeId": 5,
+      "expectedPolicyId": null,
+      "pass": true,
+      "reasons": [],
+      "error": null,
+      "transferSuggest": false,
+      "confidence": 0.95,
+      "messageId": 1107,
+      "knowledgeIds": [
+        5,
+        4,
+        38,
+        29,
+        15
+      ],
+      "policyIds": [
+        14,
+        2,
+        3
+      ],
+      "recallCount": 8,
+      "maxCitation": 8,
+      "firstTokenMs": 1921,
+      "totalMs": 3983,
+      "answerChars": 296,
+      "answer": "每个街道一般都有备案的社区老年助餐点或中心厨房，可以到所在社区居委会咨询最近的助餐点地址和开放时间，也可以在社区养老服务站点查看公示。行动不便的老人还可以申请送餐上门，具体由助餐点按距离安排。[1]\n\n具体请咨询您所在社区的工作人员。\n\n参考：[1] 知识库《附近的老年助餐点在哪里》；[2] 知识库《社区助餐补贴怎么领》；[3] 知识库《助餐补贴申请要带什么》；[4] 知识库《助浴服务怎么预约》；[5] 知识库《老年人坐公交地铁有优惠吗》；[6] 政策《南京市老年助浴服务补贴实施细则》；[7] 政策《江苏省完善老年人医疗保障服务若干措施》；[8] 政策《南京市高龄老人津贴发放管理办法》"
+    },
+    {
+      "id": "k6",
+      "type": "knowledge",
+      "query": "适老化改造补贴怎么申请",
+      "expectTransfer": false,
+      "medical": false,
+      "expectedKnowledgeId": 6,
+      "expectedPolicyId": null,
+      "pass": true,
+      "reasons": [],
+      "error": null,
+      "transferSuggest": false,
+      "confidence": 0.95,
+      "messageId": 1109,
+      "knowledgeIds": [
+        6,
+        37,
+        4,
+        13,
+        2
+      ],
+      "policyIds": [
+        15,
+        6,
+        7
+      ],
+      "recallCount": 8,
+      "maxCitation": 8,
+      "firstTokenMs": 1611,
+      "totalMs": 8046,
+      "answerChars": 510,
+      "answer": "南京对低保、特困、低保边缘家庭中的高龄、失能、残疾老人家庭给予适老化改造补贴。改造内容包括卫生间扶手、地面防滑、坐便器、床边扶手、紧急呼叫器等。向社区提交申请和低保证明等材料，街道审核、区民政审批后纳入年度改造计划，由统一安排的施工单位实施。具体政策以《南京市老年人家庭适老化改造补贴政策》为准。[1][7]\n\n参考：[1] 知识库《适老化改造补贴怎么申请》；[2] 知识库《适老化改造申请流程是什么》；[3] 知识库《适老化改造补贴申请材料》；[4] 知识库《适老化改造补贴申请条件》；[5] 政策《南京市老年人家庭适老化改造补贴政策》；[6] 政策《全国示范性老年友好型社区创建指引》；[7] 政策《江苏省养老服务体系建设专项资金管理办法》\n\n参考：[1] 知识库《适老化改造补贴怎么申请》；[2] 知识库《适老化改造申请流程是什么》；[3] 知识库《社区助餐补贴怎么领》；[4] 知识库《困难老人养老服务补贴怎么领》；[5] 知识库《长期护理保险怎么申请》；[6] 政策《全国示范性老年友好型社区创建指引》；[7] 政策《南京市老年人家庭适老化改造补贴政策》；[8] 政策《江苏省基本养老服务清单（2026年版）》"
+    }
+  ]
+}

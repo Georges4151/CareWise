@@ -1,0 +1,87 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">基本信息</view>
+    <view class="muted">完善健康档案后，可以获得更贴合的健康与饮食建议。</view>
+    <view class="divider"></view>
+
+    <view class="field">
+      <text class="field-label">年龄</text>
+      <input class="input" type="number" maxlength="3" placeholder="请输入年龄" placeholder-class="input-placeholder" value="{{age}}" bindinput="onAge" />
+    </view>
+    <view class="field">
+      <text class="field-label">性别</text>
+      <picker mode="selector" range="{{genders}}" value="{{genderIndex}}" bindchange="onGender">
+        <view class="picker">{{genders[genderIndex]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="field-label">居住情况</text>
+      <picker mode="selector" range="{{careTypes}}" value="{{careIndex < 0 ? 0 : careIndex}}" bindchange="onCareType">
+        <view class="picker {{careIndex < 0 ? 'picker-placeholder' : ''}}">{{careIndex < 0 ? '请选择居住情况' : careTypes[careIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">居住地址</view>
+    <view class="field">
+      <text class="field-label">省份</text>
+      <picker mode="selector" range="{{provinces}}" value="{{provinceIndex < 0 ? 0 : provinceIndex}}" bindchange="onProvince">
+        <view class="picker {{provinceIndex < 0 ? 'picker-placeholder' : ''}}">{{provinceIndex < 0 ? '请选择省份' : provinces[provinceIndex]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="field-label">城市</text>
+      <picker mode="selector" range="{{cities}}" value="{{cityIndex < 0 ? 0 : cityIndex}}" disabled="{{cities.length === 0}}" bindchange="onCity">
+        <view class="picker {{cityIndex < 0 ? 'picker-placeholder' : ''}}">{{cityIndex < 0 ? (cities.length === 0 ? '请先选择省份' : '请选择城市') : cities[cityIndex]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="field-label">区县</text>
+      <picker mode="selector" range="{{districts}}" value="{{districtIndex < 0 ? 0 : districtIndex}}" disabled="{{districts.length === 0}}" bindchange="onDistrict">
+        <view class="picker {{districtIndex < 0 ? 'picker-placeholder' : ''}}">{{districtIndex < 0 ? (districts.length === 0 ? '请先选择城市' : '请选择区县') : districts[districtIndex]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="field-label">详细地址</text>
+      <input class="input" placeholder="街道、小区、门牌号" placeholder-class="input-placeholder" value="{{address}}" bindinput="onAddress" />
+    </view>
+    <view class="field">
+      <text class="field-label">紧急联系人</text>
+      <input class="input" maxlength="20" placeholder="姓名" placeholder-class="input-placeholder" value="{{emergencyContact}}" bindinput="onEmergencyContact" />
+    </view>
+    <view class="field">
+      <text class="field-label">紧急联系电话</text>
+      <input class="input" type="number" maxlength="11" placeholder="手机号" placeholder-class="input-placeholder" value="{{emergencyPhone}}" bindinput="onEmergencyPhone" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">慢性病</view>
+    <view class="muted">可多选，也可以自己添加。</view>
+    <view class="tag-row chip-row">
+      <view class="chip {{item.on ? 'chip-active' : ''}}" wx:for="{{chronicOptions}}" wx:key="name" data-type="chronic" data-index="{{index}}" bindtap="toggleTag">{{item.name}}</view>
+    </view>
+    <view class="custom-row">
+      <input class="input custom-input" maxlength="50" placeholder="添加其它慢性病" placeholder-class="input-placeholder" value="{{chronicInput}}" data-type="chronic" bindinput="onCustomInput" />
+      <button class="btn btn-plain add-btn" data-type="chronic" bindtap="addCustom">添加</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">过敏史</view>
+    <view class="muted">可多选，也可以自己添加。</view>
+    <view class="tag-row chip-row">
+      <view class="chip {{item.on ? 'chip-active' : ''}}" wx:for="{{allergyOptions}}" wx:key="name" data-type="allergy" data-index="{{index}}" bindtap="toggleTag">{{item.name}}</view>
+    </view>
+    <view class="custom-row">
+      <input class="input custom-input" maxlength="50" placeholder="添加其它过敏原" placeholder-class="input-placeholder" value="{{allergyInput}}" data-type="allergy" bindinput="onCustomInput" />
+      <button class="btn btn-plain add-btn" data-type="allergy" bindtap="addCustom">添加</button>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="btn" loading="{{saving}}" disabled="{{saving}}" bindtap="handleSave">保存并进入首页</button>
+    <button class="btn btn-plain skip-btn" bindtap="handleSkip">跳过</button>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+.more {
+  font-size: 28rpx;
+  font-weight: 400;
+}
+
+.session {
+  padding: 24rpx 28rpx;
+}
+
+.session-no {
+  font-size: 30rpx;
+  color: #5b6b62;
+}
+
+.status {
+  font-size: 26rpx;
+  color: #2f6b4f;
+  background: #e8f2ec;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.session-last {
+  font-size: 32rpx;
+  margin-top: 12rpx;
+}
+
+.session-time {
+  font-size: 24rpx;
+  color: #a8b5ad;
+  margin-top: 8rpx;
+}

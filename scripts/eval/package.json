@@ -1,0 +1,14 @@
+{
+  "name": "eldercare-ai-eval",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 问答评测集生成与离线回归脚本",
+  "scripts": {
+    "generate": "node generate-eval.mjs",
+    "eval": "node run-eval.mjs"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.5"
+  }
+}

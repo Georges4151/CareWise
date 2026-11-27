@@ -1,0 +1,298 @@
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f4f7f5;
+}
+
+.chat-top {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #ffffff;
+  border-bottom: 2rpx solid #eef2ef;
+}
+
+.status-pill {
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  background: #e8f2ec;
+  color: #2f6b4f;
+}
+
+.status-0 {
+  background: #fdf1e2;
+  color: #a96813;
+}
+
+.status-2 {
+  background: #e6f0fb;
+  color: #2a5d94;
+}
+
+.top-link {
+  font-size: 28rpx;
+  color: #2f6b4f;
+  margin-left: 28rpx;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 24rpx 24rpx 8rpx;
+  overflow: hidden;
+}
+
+.msg {
+  margin-bottom: 28rpx;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.row-left {
+  justify-content: flex-start;
+}
+
+.row-right {
+  justify-content: flex-end;
+}
+
+.bubble-avatar {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  background: #dcecdf;
+  color: #2f6b4f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  flex: none;
+}
+
+.avatar-me {
+  background: #2f6b4f;
+  color: #ffffff;
+}
+
+.bubble-wrap {
+  max-width: 76%;
+  margin: 0 16rpx;
+}
+
+.row-right .bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.bubble {
+  background: #ffffff;
+  border-radius: 18rpx;
+  padding: 22rpx 26rpx;
+  box-shadow: 0 4rpx 12rpx rgba(35, 48, 42, 0.05);
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.bubble-1 {
+  background: #2f6b4f;
+  color: #ffffff;
+}
+
+.bubble-3 {
+  background: #e6f0fb;
+}
+
+.bubble-4 {
+  background: #f6f9f7;
+  color: #5b6b62;
+}
+
+.bubble-error {
+  background: #fdf1e2;
+  color: #a96813;
+}
+
+.msg-content {
+  font-size: 32rpx;
+  line-height: 1.7;
+}
+
+.typing {
+  font-size: 30rpx;
+  color: #8c9a92;
+}
+
+.typing-dot {
+  display: inline-block;
+  color: #8c9a92;
+  font-size: 24rpx;
+}
+
+.msg-time {
+  font-size: 22rpx;
+  color: #a8b5ad;
+  margin-top: 8rpx;
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  margin-top: 10rpx;
+}
+
+.feedback-btn {
+  font-size: 26rpx;
+  color: #5b8a70;
+  padding: 6rpx 4rpx;
+}
+
+.feedback-done {
+  font-size: 24rpx;
+  color: #a8b5ad;
+}
+
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.ref-chip {
+  font-size: 24rpx;
+  color: #2a5d94;
+  background: #e6f0fb;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+.anchor {
+  height: 2rpx;
+}
+
+.chat-bottom {
+  padding: 16rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 2rpx solid #eef2ef;
+}
+
+.similar {
+  padding-bottom: 12rpx;
+}
+
+.similar-label {
+  font-size: 26rpx;
+  color: #8c9a92;
+}
+
+.similar .tag-row {
+  margin-top: 8rpx;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28rpx;
+  padding: 6rpx 0 12rpx;
+}
+
+.action {
+  font-size: 28rpx;
+  color: #2f6b4f;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.composer-input {
+  flex: 1;
+  height: 92rpx;
+  background: #f6f9f7;
+  border: 2rpx solid #dfe8e2;
+  border-radius: 16rpx;
+  padding: 0 26rpx;
+  font-size: 33rpx;
+}
+
+.send-btn {
+  width: 160rpx;
+  height: 92rpx;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+  flex: none;
+}
+
+.ended {
+  text-align: center;
+  font-size: 28rpx;
+  color: #8c9a92;
+  padding: 20rpx 0;
+}
+
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 30, 25, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.modal {
+  width: 620rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 36rpx 32rpx;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.modal-tip {
+  margin-bottom: 20rpx;
+}
+
+.modal .textarea {
+  margin-bottom: 24rpx;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-btns .btn {
+  flex: 1;
+}
+
+.stars {
+  display: flex;
+  gap: 20rpx;
+  margin: 10rpx 0 24rpx;
+}
+
+.star {
+  font-size: 60rpx;
+  color: #dfe8e2;
+}
+
+.star-on {
+  color: #d9851f;
+}

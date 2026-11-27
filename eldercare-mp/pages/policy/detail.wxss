@@ -1,0 +1,49 @@
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.cat {
+  font-size: 24rpx;
+  color: #2f6b4f;
+  background: #e8f2ec;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.meta {
+  margin-top: 18rpx;
+  font-size: 27rpx;
+  color: #8c9a92;
+  line-height: 1.9;
+}
+
+.body {
+  font-size: 31rpx;
+  line-height: 1.85;
+  color: #33423a;
+  white-space: pre-wrap;
+}
+
+.interpret {
+  background: #f4faf6;
+  border: 2rpx solid #dcecdf;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.actions .btn {
+  flex: 1;
+}

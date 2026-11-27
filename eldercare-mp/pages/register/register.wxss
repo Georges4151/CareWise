@@ -1,0 +1,22 @@
+.card-title {
+  margin-bottom: 8rpx;
+}
+
+.field-label {
+  font-size: 32rpx;
+  margin-bottom: 14rpx;
+}
+
+.input {
+  height: 104rpx;
+  line-height: 104rpx;
+  font-size: 38rpx;
+  padding: 0 28rpx;
+  border-radius: 16rpx;
+}
+
+.btn {
+  height: 104rpx;
+  font-size: 36rpx;
+  margin-top: 20rpx;
+}

@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="row-between top-bar">
+    <scroll-view class="type-scroll" scroll-x>
+      <view class="type-row">
+        <text
+          class="type {{type === item.id ? 'type-on' : ''}}"
+          wx:for="{{types}}"
+          wx:key="id"
+          data-type="{{item.id}}"
+          bindtap="switchType"
+        >{{item.name}}</text>
+      </view>
+    </scroll-view>
+    <text class="read-all" bindtap="readAll">全部已读</text>
+  </view>
+
+  <view
+    class="card notice {{item.read ? '' : 'notice-unread'}}"
+    wx:for="{{list}}"
+    wx:key="id"
+    data-index="{{index}}"
+    bindtap="toggle"
+  >
+    <view class="row-between">
+      <view class="row">
+        <view class="dot" wx:if="{{!item.read}}"></view>
+        <text class="notice-title">{{item.title}}</text>
+      </view>
+      <text class="type-tag">{{item.typeText}}</text>
+    </view>
+    <view class="notice-content {{item.open ? '' : 'closed'}}">{{item.content}}</view>
+    <view class="row-between notice-foot">
+      <text class="muted">{{item.time}}</text>
+      <text class="primary">{{item.open ? '收起' : '展开'}}</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!list.length && !loading}}">暂时没有消息</view>
+  <view class="empty" wx:if="{{loading}}">加载中…</view>
+</view>

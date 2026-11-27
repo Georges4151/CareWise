@@ -1,0 +1,45 @@
+<view class="page" wx:if="{{detail}}">
+  <view class="card">
+    <view class="title">{{detail.title}}</view>
+    <view class="meta-row">
+      <text wx:if="{{detail.categoryName}}" class="cat">{{detail.categoryName}}</text>
+      <text wx:if="{{detail.province}}" class="cat">{{detail.province}}{{detail.city || ''}}</text>
+    </view>
+    <view class="meta">
+      <view wx:if="{{detail.publishOrg}}">发布机构：{{detail.publishOrg}}</view>
+      <view wx:if="{{detail.publishDate}}">发布日期：{{detail.publishDate}}</view>
+      <view wx:if="{{detail.effectiveDate}}">施行日期：{{detail.effectiveDate}}</view>
+      <view>浏览次数：{{detail.viewCount || 0}}</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{detail.summary}}">
+    <view class="card-title">内容摘要</view>
+    <text class="body">{{detail.summary}}</text>
+  </view>
+
+  <view class="card interpret" wx:if="{{detail.interpret}}">
+    <view class="card-title">大白话解读</view>
+    <text class="body">{{detail.interpret}}</text>
+  </view>
+
+  <view class="card" wx:if="{{detail.content}}">
+    <view class="card-title">政策原文</view>
+    <text class="body">{{detail.content}}</text>
+  </view>
+
+  <view class="card" wx:if="{{detail.sourceUrl}}">
+    <view class="row-between" bindtap="copySource">
+      <text class="muted ellipsis">来源链接</text>
+      <text class="primary">复制链接</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn-plain" bindtap="toggleFavorite">{{favorite ? '取消收藏' : '收藏政策'}}</button>
+    <button class="btn" bindtap="askAbout">问问小助手</button>
+  </view>
+</view>
+
+<view class="empty" wx:if="{{!detail && loading}}">加载中…</view>
+<view class="empty" wx:if="{{!detail && !loading}}">政策内容加载失败</view>

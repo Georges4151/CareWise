@@ -1,0 +1,34 @@
+.fav {
+  padding: 24rpx 26rpx;
+}
+
+.fav-question {
+  font-size: 33rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.fav-answer {
+  font-size: 28rpx;
+  color: #5b6b62;
+  line-height: 1.7;
+  margin-top: 12rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.fav-foot {
+  margin-top: 16rpx;
+}
+
+.link {
+  font-size: 28rpx;
+  color: #2f6b4f;
+  margin-left: 24rpx;
+}
+
+.link.danger {
+  color: #c0503f;
+}

@@ -1,0 +1,142 @@
+<view class="page">
+  <view class="card profile-card">
+    <view class="row">
+      <view class="avatar">{{profile.age || '--'}}</view>
+      <view class="grow profile-info">
+        <view class="profile-title">{{profile.age ? profile.age + ' 岁' : '年龄未填写'}} · {{genderText}}</view>
+        <view class="muted">{{careTypeText}}{{profile.province ? ' · ' + profile.province : ''}}{{profile.city ? ' ' + profile.city : ''}}</view>
+      </view>
+    </view>
+    <view class="profile-grid">
+      <view class="grid-item">
+        <view class="grid-label">紧急联系人</view>
+        <view class="grid-value">{{profile.emergencyContact || '未填写'}}</view>
+      </view>
+      <view class="grid-item">
+        <view class="grid-label">联系电话</view>
+        <view class="grid-value">{{profile.emergencyPhone || '未填写'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mode-row">
+    <text class="mode {{tab === 'record' ? 'mode-on' : ''}}" data-tab="record" bindtap="switchTab">体检就诊</text>
+    <text class="mode {{tab === 'med' ? 'mode-on' : ''}}" data-tab="med" bindtap="switchTab">用药记录</text>
+  </view>
+
+  <block wx:if="{{tab === 'record'}}">
+    <button class="btn btn-plain add-btn" bindtap="openRecord">＋ 添加体检/就诊记录</button>
+
+    <view class="card item" wx:for="{{records}}" wx:key="id">
+      <view class="row-between">
+        <view class="row">
+          <text class="item-tag">{{item.typeText}}</text>
+          <text class="item-date">{{item.recordDate}}</text>
+        </view>
+        <view class="row">
+          <text class="link" data-id="{{item.id}}" bindtap="editRecord">编辑</text>
+          <text class="link danger" data-id="{{item.id}}" bindtap="deleteRecord">删除</text>
+        </view>
+      </view>
+      <view class="item-hospital" wx:if="{{item.hospital}}">{{item.hospital}}</view>
+      <view class="item-summary" wx:if="{{item.summary}}">{{item.summary}}</view>
+      <view class="report" wx:if="{{item.reportUrl}}" data-url="{{item.reportUrl}}" bindtap="previewReport">查看报告图片 ›</view>
+    </view>
+
+    <view class="empty" wx:if="{{!records.length}}">还没有体检就诊记录</view>
+  </block>
+
+  <block wx:else>
+    <button class="btn btn-plain add-btn" bindtap="openMed">＋ 添加用药记录</button>
+
+    <view class="card item" wx:for="{{meds}}" wx:key="id">
+      <view class="row-between">
+        <text class="drug">{{item.drugName}}</text>
+        <view class="row">
+          <text class="link" data-id="{{item.id}}" bindtap="editMed">编辑</text>
+          <text class="link danger" data-id="{{item.id}}" bindtap="deleteMed">删除</text>
+        </view>
+      </view>
+      <view class="item-summary">{{item.dosage || '用量未填'}} · {{item.frequency || '频次未填'}}</view>
+      <view class="muted">服用时间：{{item.startDate || '未填'}} 至 {{item.endDate || '长期'}}</view>
+      <view class="item-remark" wx:if="{{item.remark}}">{{item.remark}}</view>
+    </view>
+
+    <view class="empty" wx:if="{{!meds.length}}">还没有用药记录</view>
+  </block>
+
+  <view class="mask" wx:if="{{showRecord}}" bindtap="closeRecord">
+    <view class="modal" catchtap="noop">
+      <view class="modal-title">体检/就诊记录</view>
+      <view class="field">
+        <text class="field-label">记录类型</text>
+        <picker mode="selector" range="{{recordTypes}}" value="{{recordTypeIndex}}" bindchange="onRecordType">
+          <view class="picker">{{recordTypes[recordTypeIndex]}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">记录日期</text>
+        <picker mode="date" value="{{recordForm.recordDate}}" bindchange="onRecordDate">
+          <view class="picker">{{recordForm.recordDate || '请选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">机构名称</text>
+        <input class="input" value="{{recordForm.hospital}}" data-field="hospital" bindinput="onRecordField" placeholder="如 市第一人民医院" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">结果摘要</text>
+        <textarea class="textarea" value="{{recordForm.summary}}" data-field="summary" bindinput="onRecordField" maxlength="500" placeholder="记录检查结果或医生建议" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">报告图片</text>
+        <view class="row-between upload-row" bindtap="chooseReport">
+          <text class="muted">{{recordForm.reportUrl ? '已上传，点击可重新上传' : '点击上传报告照片（可不传）'}}</text>
+          <text class="primary">{{uploading ? '上传中…' : '上传'}}</text>
+        </view>
+      </view>
+      <view class="modal-btns">
+        <button class="btn btn-plain" bindtap="closeRecord">取消</button>
+        <button class="btn" bindtap="saveRecord">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="mask" wx:if="{{showMed}}" bindtap="closeMed">
+    <view class="modal" catchtap="noop">
+      <view class="modal-title">用药记录</view>
+      <view class="field">
+        <text class="field-label">药品名称</text>
+        <input class="input" value="{{medForm.drugName}}" data-field="drugName" bindinput="onMedField" placeholder="如 苯磺酸氨氯地平片" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">用量</text>
+        <input class="input" value="{{medForm.dosage}}" data-field="dosage" bindinput="onMedField" placeholder="如 5mg" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">频次</text>
+        <input class="input" value="{{medForm.frequency}}" data-field="frequency" bindinput="onMedField" placeholder="如 每日一次" placeholder-class="input-placeholder" />
+      </view>
+      <view class="field">
+        <text class="field-label">开始日期</text>
+        <picker mode="date" value="{{medForm.startDate}}" data-field="startDate" bindchange="onMedDate">
+          <view class="picker">{{medForm.startDate || '请选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">结束日期</text>
+        <picker mode="date" value="{{medForm.endDate}}" data-field="endDate" bindchange="onMedDate">
+          <view class="picker">{{medForm.endDate || '长期服用可不填'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">备注</text>
+        <textarea class="textarea" value="{{medForm.remark}}" data-field="remark" bindinput="onMedField" maxlength="255" placeholder="如 饭后服用" placeholder-class="input-placeholder" />
+      </view>
+      <view class="modal-btns">
+        <button class="btn btn-plain" bindtap="closeMed">取消</button>
+        <button class="btn" bindtap="saveMed">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

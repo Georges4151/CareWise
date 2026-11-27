@@ -1,0 +1,53 @@
+<view class="login-page">
+  <view class="brand">
+    <view class="brand-icon">养</view>
+    <view class="brand-title">养老小助手</view>
+    <view class="brand-sub">政策、健康、饮食，用大白话问我就行</view>
+  </view>
+
+  <view class="login-card">
+    <view class="field">
+      <text class="field-label">手机号 / 账号</text>
+      <input
+        class="input"
+        type="number"
+        maxlength="20"
+        placeholder="请输入手机号"
+        placeholder-class="input-placeholder"
+        value="{{username}}"
+        bindinput="onUsername"
+      />
+    </view>
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input
+        class="input"
+        password
+        maxlength="32"
+        placeholder="请输入密码"
+        placeholder-class="input-placeholder"
+        value="{{password}}"
+        bindinput="onPassword"
+        bindconfirm="handleLogin"
+      />
+    </view>
+
+    <button class="btn login-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="handleLogin">
+      登 录
+    </button>
+
+    <view class="quick-row">
+      <text class="muted">演示账号：13800000001 / 123456</text>
+      <text class="primary quick-fill" bindtap="fillDemo">一键填入</text>
+    </view>
+  </view>
+
+  <view class="register-row">
+    <text class="muted">还没有账号？</text>
+    <text class="primary" bindtap="goRegister">立即注册</text>
+  </view>
+
+  <view class="tips">
+    <text>登录后即可向智能助手提问，也可以转人工客服。</text>
+  </view>
+</view>

@@ -1,0 +1,69 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">我的饮食偏好</view>
+    <view class="muted intro">选好后，菜谱推荐和小助手的饮食建议会更贴合您的情况。</view>
+
+    <view class="group" wx:for="{{groups}}" wx:for-index="g" wx:key="key">
+      <view class="group-title">{{item.title}}</view>
+      <view class="tag-row">
+        <text
+          class="tag {{opt.on ? 'tag-active' : ''}}"
+          wx:for="{{item.options}}"
+          wx:for-item="opt"
+          wx:for-index="t"
+          wx:key="name"
+          data-g="{{g}}"
+          data-t="{{t}}"
+          bindtap="toggleTag"
+        >{{opt.name}}</text>
+      </view>
+      <view class="custom-row">
+        <input
+          class="custom-input"
+          value="{{item.custom}}"
+          data-g="{{g}}"
+          bindinput="onCustom"
+          placeholder="其他{{item.title}}，可自己填"
+          placeholder-class="input-placeholder"
+        />
+        <text class="custom-add" data-g="{{g}}" bindtap="addCustom">添加</text>
+      </view>
+    </view>
+
+    <button class="btn save-btn" bindtap="savePreference" disabled="{{saving}}">保存偏好</button>
+  </view>
+
+  <view class="section-title">
+    <text>推荐菜谱</text>
+  </view>
+
+  <view class="search-row">
+    <input
+      class="search-input"
+      value="{{recipeKeyword}}"
+      placeholder="搜索菜名，如 小米粥"
+      placeholder-class="input-placeholder"
+      confirm-type="search"
+      bindinput="onRecipeKeyword"
+      bindconfirm="searchRecipes"
+    />
+    <button class="btn btn-small search-btn" bindtap="searchRecipes">搜索</button>
+  </view>
+
+  <view class="card recipe" wx:for="{{recipes}}" wx:key="id">
+    <view class="row-between">
+      <text class="recipe-name">{{item.name}}</text>
+      <text class="meal">{{item.mealText}}</text>
+    </view>
+    <image class="recipe-img" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" />
+    <view class="recipe-line" wx:if="{{item.ingredients}}"><text class="recipe-label">食材：</text>{{item.ingredients}}</view>
+    <view class="recipe-line" wx:if="{{item.nutrition}}"><text class="recipe-label">营养：</text>{{item.nutrition}}</view>
+    <view class="recipe-line warn" wx:if="{{item.taboo}}"><text class="recipe-label">注意：</text>{{item.taboo}}</view>
+    <view class="tag-row recipe-tags" wx:if="{{item.tags.length}}">
+      <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!recipes.length && !recipeLoading}}">暂时没有推荐菜谱</view>
+  <view class="empty" wx:if="{{recipeLoading}}">加载中…</view>
+</view>

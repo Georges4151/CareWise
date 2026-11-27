@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="section-title">
+    <text>我的咨询记录</text>
+    <text class="primary more" bindtap="newChat">发起新咨询 ›</text>
+  </view>
+
+  <view class="card session" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="openSession">
+    <view class="row-between">
+      <text class="session-no">{{item.sessionNo || '咨询会话'}}</text>
+      <text class="status">{{item.statusText}}</text>
+    </view>
+    <view class="session-last ellipsis">{{item.lastMessage}}</view>
+    <view class="session-time">{{item.time}}</view>
+  </view>
+
+  <view class="empty" wx:if="{{!list.length && !loading}}">还没有咨询记录，去问一问吧</view>
+  <view class="empty" wx:if="{{loading}}">加载中…</view>
+</view>
